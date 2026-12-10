@@ -1,0 +1,10 @@
+ARTDECO: Step 3 - Rayleigh + Molecular Absorption + Aerosols
+Atmosphere: AFGL US Standard, Aerosol: Shettle rural match, SZA: 0 deg, Albedo: 0.0
+---------------------------------------------------------------------------
+Wavelength (nm)    Total Tau          Transmittance (T)    Loss (dB) 
+---------------------------------------------------------------------------
+785.0              0.132600           0.875815             0.58      
+808.0              0.137087           0.871895             0.60      
+850.0              0.117758           0.888912             0.51      
+1310.0             0.274221           0.760164             1.19      
+1550.0             0.038148           0.962570             0.17      

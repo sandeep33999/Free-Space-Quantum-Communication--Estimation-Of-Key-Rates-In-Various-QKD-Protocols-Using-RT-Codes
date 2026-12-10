@@ -1,0 +1,10 @@
+libRadtran: Step 3 - Rayleigh + Molecular Absorption + Aerosols
+Atmosphere: AFGL US Standard, Aerosol: Shettle rural default, SZA: 0 deg, Albedo: 0.0
+---------------------------------------------------------------------------
+Wavelength (nm)    Total Tau          Transmittance (T)    Loss (dB) 
+---------------------------------------------------------------------------
+785.0              0.133171           0.875316             0.58      
+808.0              0.131398           0.876869             0.57      
+850.0              0.117636           0.889020             0.51      
+1310.0             0.238887           0.787504             1.04      
+1550.0             0.039066           0.961687             0.17      
