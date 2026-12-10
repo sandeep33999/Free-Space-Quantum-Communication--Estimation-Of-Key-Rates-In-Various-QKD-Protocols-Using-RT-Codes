@@ -1,291 +1,389 @@
-ARTDECO: Atmospheric Radiative Transfer & QKD Channel Analysis
+# 🌌 ARTDECO — Atmospheric Radiative Transfer & QKD Channel Analysis
 
-ARTDECO v1.2.0 | Free-Space Optical Communication | Quantum Key Distribution | Telecom Atmospheric Modeling
+<p align="center">
+  <strong>A Standalone Atmospheric Radiative Transfer Framework for Free-Space Optical Communication, Quantum Key Distribution & Telecom Applications</strong>
+</p>
 
-A portable, standalone integration of ARTDECO v1.2.0 (ARTDECO_V1.2.0) with ARTDECO_ALL_RESULTS.ipynb for comprehensive atmospheric radiative transfer and optical channel analysis.
+<p align="center">
+  <img src="https://img.shields.io/badge/ARTDECO-v1.2.0-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Fortran-gfortran-734F96?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Domain-Quantum%20Communication-8A2BE2?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Research%20Project-success?style=for-the-badge" />
+</p>
 
-The framework evaluates atmospheric transmission across five practical free-space optical and quantum communication wavelengths:
+---
 
-785 nm | 808 nm | 850 nm | 1310 nm | 1550 nm
+## 📖 Overview
 
-It also supports broadband spectral analysis from 300–2550 nm, covering molecular gas absorption, Rayleigh scattering, aerosol extinction, atmospheric sensitivity, and polarization effects.
+This repository provides a portable, standalone integration of **ARTDECO v1.2.0** with a comprehensive Jupyter Notebook (`ARTDECO_ALL_RESULTS.ipynb`) for atmospheric radiative transfer simulation and optical channel characterization.
 
-Key Features
-Feature	Description
-Atmospheric Modeling	Rayleigh scattering and molecular absorption
-Gas Absorption	Built-in k-distribution libraries (gamesw_1–gamesw_5)
-Aerosol Modeling	Native OPAC opac_waso70 aerosol model
-QKD & Telecom	Optical depth, transmittance, and loss analysis
-Broadband Analysis	Spectral transmittance from 300–2550 nm
-Gas Sensitivity	CO₂, CH₄, O₂ and H₂O spectral studies
-PWV Analysis	Water vapor sweep and AFGL climate profiles
-Polarization	Vector radiative transfer using doad
-Visualization	Broadband spectra and physical decomposition plots
+The framework investigates atmospheric transmission, scattering, molecular absorption, aerosol extinction, and polarization effects across practical free-space optical (FSO), Quantum Key Distribution (QKD), and telecom communication wavelengths.
 
-Important: This implementation uses ARTDECO's built-in atmospheric, k-distribution, and OPAC aerosol libraries. No libRadtran dependency and no synthetic optical-property overrides.
+### 🔬 Communication Wavelengths
 
-Repository Structure
-text
+| Application | Wavelength |
+|:---|:---:|
+| Optical / QKD Channel | 785 nm |
+| Optical / QKD Channel | 808 nm |
+| Optical / QKD Channel | 850 nm |
+| Telecom O-band | 1310 nm |
+| Telecom C-band | 1550 nm |
+
+Additionally, the framework supports broadband spectral analysis across **300–2550 nm**, enabling detailed investigation of atmospheric optical properties.
+
+## ✨ Key Features
+
+| Feature | Description |
+|:---|:---|
+| 🌫️ Atmospheric Modeling | Rayleigh scattering and molecular absorption |
+| 🧪 Gas Absorption | Native k-distribution libraries (`gamesw_1`–`gamesw_5`) |
+| 🌍 Aerosol Modeling | OPAC `opac_waso70` aerosol database |
+| 🔐 QKD & Telecom | Optical depth, transmittance and atmospheric loss |
+| 🌈 Broadband Analysis | Spectral transmittance from 300–2550 nm |
+| 💨 Gas Sensitivity | CO₂, CH₄, O₂ and H₂O spectral studies |
+| 💧 PWV Analysis | Water-vapor sensitivity and AFGL climate profiles |
+| 🌀 Polarization | Vector radiative transfer using the native `doad` solver |
+| 📊 Visualization | Broadband spectra and atmospheric decomposition plots |
+
+> **Important:** This implementation uses ARTDECO's native atmospheric, k-distribution, and OPAC aerosol libraries. It has no dependency on libRadtran and does not use synthetic optical-property overrides.
+
+---
+
+## 🏗️ Repository Structure
+
+```text
 ARTDECO_b23ph1019/
 │
 ├── ARTDECO_ALL_RESULTS.ipynb
-│   └── Main portable Jupyter notebook
+│   └── Main research and analysis notebook
 │
 ├── ARTDECO_V1.2.0/
-│   └── Fresh ARTDECO v1.2.0 installation
+│   └── Standalone ARTDECO v1.2.0 installation
+│       ├── src/
+│       ├── config/
+│       ├── data/
+│       └── out/
 │
 ├── data/
 │   ├── csv/
-│   │   └── Generated CSV tables
+│   │   └── Generated simulation datasets
 │   │
 │   └── plots/
-│       └── Generated PNG figures
+│       └── Generated figures and visualizations
 │
 └── README.md
+```
 
-Installation & Compilation
-1. Python Environment
+## ⚙️ Installation & Setup
 
-Requirements:
+### 1. Prerequisites
 
-Python 3.7+
-NumPy (1.x / 2.x)
-Pandas
-Matplotlib
-Jupyter Notebook
+**System requirements**
 
-Tested with Python 3.11 / 3.12.
+- Linux environment
+- Python 3.7+
+- GNU Fortran (`gfortran`)
+- GCC 10 or later
 
-2. Compile ARTDECO v1.2.0
+**Python dependencies**
 
-For modern gfortran versions (GCC 10+), apply two compatibility fixes before compilation.
+```bash
+pip install numpy pandas matplotlib jupyter
+```
 
-Fix 1: Update the Makefile
+The notebook has been tested with Python 3.11 and 3.12.
 
-File: ARTDECO_V1.2.0/src/Makefile
+### 2. Compile ARTDECO v1.2.0
 
-Add the following compiler flag to FFLAGS:
+Modern GNU Fortran compilers may require two compatibility modifications before compilation.
 
-makefile
+**Fix 1 — Update compiler flags**
+
+Open:
+
+```text
+ARTDECO_V1.2.0/src/Makefile
+```
+
+Add the following flag to `FFLAGS`:
+
+```makefile
 FFLAGS += -fallow-argument-mismatch
+```
 
+**Fix 2 — Correct the `comp_Bl` argument list**
 
-Fix 2: Correct the comp_Bl argument list
+Open:
 
-File: ARTDECO_V1.2.0/src/trunc/trunc_deltafit.f90
+```text
+ARTDECO_V1.2.0/src/trunc/trunc_deltafit.f90
+```
 
-Around line 227, correct the CALL comp_Bl(...) argument list to pass 8 arguments, matching its subroutine signature.
+Around line 227, correct the `CALL comp_Bl(...)` argument list to pass 8 arguments, matching the corresponding subroutine signature.
 
-Compile ARTDECO:
+**Compile ARTDECO**
 
-bash
+```bash
 cd ARTDECO_V1.2.0/src
 make
+```
 
+Verify the executable:
 
-Verify that the executable is created:
-
-text
+```text
 ARTDECO_V1.2.0/src/artdeco
+```
 
-Running the Notebook
+### 3. Configure the Jupyter Notebook
 
-Open ARTDECO_ALL_RESULTS.ipynb using Jupyter Notebook or VS Code.
+Open `ARTDECO_ALL_RESULTS.ipynb` using Jupyter Notebook or VS Code.
 
-Cell 1 — Path Configuration
+In **Cell 1 — Path Configuration**, specify the absolute path to the ARTDECO installation:
 
-Set the absolute path to your local ARTDECO installation:
-
-python
+```python
 ARTDECO_DIR = r"/path/to/your/ARTDECO_V1.2.0"
+```
 
+The notebook automatically creates the following directories:
 
-An empty or invalid path raises an error.
-
-The notebook automatically creates:
-
-text
+```text
 data/csv/
 data/plots/
+```
 
-Cell 2 — Execution Helpers
+An empty or invalid installation path raises an error.
 
-Initializes:
+---
 
-TARGET_CHANNELS
-execute_artdeco()
+## 🔬 Research Workflow & Analysis Modules
 
-The execution helper includes:
+The notebook is organized into independent analysis modules covering atmospheric transmission, molecular absorption, aerosol effects, water-vapor sensitivity, and polarized radiative transfer.
 
-ARTDECO execution using -B (PYTHONDONTWRITEBYTECODE=1).
-Removal of stale out/<run>/ outputs before rerunning.
-Removal of duplicate .log files from the ARTDECO root directory.
-Preservation of individual execution logs inside ARTDECO_V1.2.0/out/<run>/log/.
-Analysis Workflow
-Preliminary Check — Rayleigh Optical Depth Verification
+### Preliminary Validation — Rayleigh Optical Depth
 
-Before the main analysis, the notebook performs a fresh ARTDECO mono simulation.
+Before the main analysis, the notebook performs fresh ARTDECO mono simulations to verify Rayleigh optical depth.
 
-Configurable parameters:
+**Configurable parameters**
 
-python
+```python
 CUSTOM_WAVELENGTHS_NM = [785.0, 808.0, 850.0, 1310.0, 1550.0]
 CUSTOM_SZA_DEG = 10
+```
 
+**Workflow**
 
-The notebook:
+1. Executes ARTDECO mono for each selected wavelength.
+2. Extracts `Tot. Ray. Opacity` directly from generated `.log` files.
+3. Calculates atmospheric transmittance.
+4. Prints the results without saving additional files.
 
-Executes ARTDECO mono for each wavelength.
-Reads Tot. Ray. Opacity directly from the generated .log file.
-Calculates atmospheric transmittance.
-Prints results without saving files.
+| Output Parameter | Description |
+|:---|:---|
+| Wavelength (nm) | Optical communication wavelength |
+| Optical Depth (τ) | Rayleigh optical depth |
+| Transmittance (T) | Atmospheric transmission |
 
-Output parameters:
+### Section 1 — QKD & Broadband Atmospheric Analysis
 
-Parameter	Description
-Wavelength (nm)	Optical channel wavelength
-Optical Depth (τ)	Rayleigh optical depth
-Transmittance (T)	Atmospheric transmission
-Section 1 — QKD & Broadband Atmospheric Analysis
-1A. Three-Condition QKD & Telecom Benchmark
+#### 1A. Three-Condition QKD & Telecom Benchmark
 
-Output: artdeco_qkd_three_conditions.csv
+**Output:** `artdeco_qkd_three_conditions.csv`
 
-Computes optical depth, transmittance, and atmospheric loss (dB) across all five QKD and telecom wavelengths.
+Evaluates optical depth, atmospheric transmittance, and propagation loss (dB) across all five communication wavelengths.
 
-Condition 1 — Pure Rayleigh Scattering
+Three atmospheric configurations are investigated:
 
-ARTDECO mono + disort.
-Isolates Rayleigh scattering effects.
+| Condition | Configuration | Purpose |
+|:---|:---|:---|
+| 1 | Pure Rayleigh Scattering | Isolates molecular scattering |
+| 2 | Rayleigh + Molecular Absorption | Includes atmospheric gas absorption |
+| 3 | Rayleigh + Molecular Absorption + Aerosols | Full atmospheric configuration |
 
-Condition 2 — Rayleigh + Molecular Gas Absorption
+**Condition 1 — Pure Rayleigh**
 
-ARTDECO kdis.
-gamesw_1 k-distribution.
-Includes H₂O, CO₂, O₂ and O₃ absorption.
+- ARTDECO mono
+- DISORT solver
+- Isolates Rayleigh scattering effects.
 
-Condition 3 — Full Atmosphere with OPAC Aerosols
+**Condition 2 — Molecular Gas Absorption**
 
-Built-in opac_waso70 water-soluble aerosol model.
-Native mie3 solver.
-interp = False.
-H-G = False.
-dm truncation.
-TMS_correction = True.
-Aerosol optical depth: τ₅₅₀ = 0.16.
-Aerosol vertical distribution: 0–2 km.
-1B. Broadband Transmittance Streaming
+- ARTDECO kdis
+- `gamesw_1` k-distribution
+- Includes H₂O, CO₂, O₂ and O₃ absorption.
 
-Output: artdeco_solar_spectrum_transmittance.csv
+**Condition 3 — Full Atmospheric Model**
 
-Computes broadband atmospheric transmittance across the 300–2550 nm spectral region.
+- Native OPAC `opac_waso70` water-soluble aerosol model.
+- Native `mie3` solver.
+- `interp = False`
+- `H-G = False`
+- Delta-M truncation.
+- `TMS_correction = True`
+- Aerosol optical depth: τ₅₅₀ = 0.16.
+- Aerosol vertical distribution: 0–2 km.
 
-Configurable parameters:
+#### 1B. Broadband Spectral Transmittance
 
-python
+**Output:** `artdeco_solar_spectrum_transmittance.csv`
+
+Computes atmospheric transmittance across the 300–2550 nm spectral region.
+
+**Configurable parameters**
+
+```python
 WVL_MIN_NM = 300.0
 WVL_MAX_NM = 2550.0
 WVL_STEP_NM = 0.5
+```
 
+**Execution workflow**
 
-Workflow:
+1. Ensures the native `opac_waso70` Mie3 anchor grid.
+2. Computes each selected `gamesw_1` wavelength.
+3. Evaluates all three atmospheric conditions.
+4. Streams completed simulation results directly into the CSV file.
 
-Ensures the native opac_waso70 mie3 anchor grid.
-Computes each selected gamesw_1 wavelength.
-Evaluates all three atmospheric conditions.
-Streams each completed result directly into the CSV file.
-1C. Broadband Visualization
+#### 1C. Broadband Visualization
 
-Output directory: data/plots/
+**Output directory:** `data/plots/`
 
-Generates two figures:
+Generates two major visualization figures:
 
-Figure	Description
-artdeco_solar_spectrum_transmission.png	Broadband atmospheric transmission overlay
-artdeco_three_panel_decomposition.png	Three-panel atmospheric physical decomposition
+| Figure | Description |
+|:---|:---|
+| `artdeco_solar_spectrum_transmission.png` | Broadband atmospheric transmission comparison |
+| `artdeco_three_panel_decomposition.png` | Three-panel atmospheric physical decomposition |
 
-Reads the CSV outputs generated by Sections 1A and 1B.
+Both figures use the CSV outputs generated by Sections 1A and 1B.
 
-Section 2 — Individual Gas Spectral Sensitivity
+### Section 2 — Individual Gas Spectral Sensitivity
 
-Task 1
+Investigates the individual spectral absorption characteristics of atmospheric gases.
 
-Evaluates individual spectral sensitivity for:
+**Target gases**
 
-CO₂
-CH₄
-O₂ / H₂O
+- CO₂
+- CH₄
+- O₂
+- H₂O
 
-Simulation configuration:
+**Simulation configuration**
 
-Spectral range: 700–1700 nm.
-k-distribution: gamesw_2.
+| Parameter | Configuration |
+|:---|:---|
+| Spectral Range | 700–1700 nm |
+| k-distribution | `gamesw_2` |
 
-Produces individual spectral sensitivity plots for investigating atmospheric gas absorption effects.
+Produces individual spectral sensitivity plots to investigate the influence of atmospheric gas absorption on optical communication channels.
 
-Section 3 — PWV Sweep & Atmospheric Profile Comparison
+### Section 3 — PWV Sweep & Atmospheric Profile Comparison
 
-Task 2A
+Investigates the influence of **Precipitable Water Vapor (PWV)** on atmospheric optical transmission.
 
-Investigates the influence of precipitable water vapor (PWV) on atmospheric optical transmission.
+**Analysis includes**
 
-Includes:
+- Smooth PWV parameter sweep.
+- AFGL atmospheric climate profile comparison.
+- Evaluation across all five QKD and telecom wavelengths.
 
-Smooth PWV parameter sweep.
-AFGL atmospheric climate profile comparison.
-Evaluation across all five QKD and telecom wavelengths.
-Section 4 — Continuous Spectral Transmittance vs. PWV
+The objective is to characterize how variations in atmospheric water-vapor content influence optical channel transmission.
 
-Task 2B
+### Section 4 — Continuous Spectral Transmittance vs. PWV
 
-Computes continuous spectral transmittance curves across:
+Extends the PWV investigation to continuous spectral transmittance analysis.
 
-700–1700 nm
+**Spectral range:** 700–1700 nm
 
-Compares atmospheric transmission across five PWV levels to investigate water-vapor-dependent absorption features.
+Compares atmospheric transmission curves across five PWV levels to identify water-vapor-dependent absorption features and spectral variations.
 
-Section 5 — k-Distribution Parameterization Comparison
+### Section 5 — k-Distribution Parameterization Comparison
 
-Task 3
+Evaluates the influence of ARTDECO's five built-in k-distribution parameterizations on atmospheric spectral transmittance.
 
-Compares all five built-in ARTDECO k-distribution parameterizations:
+**Parameterizations**
 
-text
+```text
 gamesw_1
 gamesw_2
 gamesw_3
 gamesw_4
 gamesw_5
+```
 
+The analysis compares the resulting spectral transmission characteristics across the selected parameterizations.
 
-Evaluates differences in atmospheric spectral transmittance resulting from the selected parameterization.
+### Section 6 — Vector Polarized Radiative Transfer
 
-Section 6 — Vector Polarized Radiative Transfer
+Uses ARTDECO's native **DOAD solver** to investigate vector polarized radiative transfer.
 
-Task 4
+**Investigated quantities**
 
-Uses ARTDECO's native doad solver for vector polarized radiative transfer.
+- Degree of Linear Polarization (DoLP).
+- Downward sky radiance.
 
-Investigated quantities:
+This module extends the investigation beyond scalar atmospheric transmittance to polarization-dependent radiative transfer.
 
-Degree of Linear Polarization (DoLP).
-Downward sky radiance.
+---
 
-Extends the atmospheric analysis beyond scalar transmittance to investigate polarization-dependent radiative transfer.
+## 🛠️ Technology Stack
 
-Technology Stack
-Component	Technology
-Radiative Transfer	ARTDECO v1.2.0
-Computational Engine	Fortran
-Compiler	gfortran
-Atmospheric Absorption	gamesw_1–gamesw_5
-Aerosol Database	OPAC opac_waso70
-Aerosol Scattering	Native mie3
-Radiative Transfer Solvers	disort, doad
-Data Processing	Python, NumPy, Pandas
-Visualization	Matplotlib
-Execution Environment	Jupyter Notebook
+| Component | Technology |
+|:---|:---|
+| Radiative Transfer Framework | ARTDECO v1.2.0 |
+| Computational Engine | Fortran |
+| Compiler | GNU Fortran (gfortran) |
+| Atmospheric Absorption | `gamesw_1`–`gamesw_5` |
+| Aerosol Database | OPAC `opac_waso70` |
+| Aerosol Scattering | Native `mie3` |
+| Radiative Transfer Solvers | DISORT, DOAD |
+| Data Processing | Python, NumPy, Pandas |
+| Visualization | Matplotlib |
+| Execution Environment | Jupyter Notebook |
 
-ARTDECO v1.2.0 — Atmospheric Radiative Transfer & Optical Channel Analysis
+---
 
-Free-Space Optical Communication · Quantum Key Distribution · Telecom · Atmospheric Physics
+## 📂 Generated Outputs
+
+The framework organizes generated datasets and figures into separate directories.
+
+```text
+data/
+│
+├── csv/
+│   ├── artdeco_qkd_three_conditions.csv
+│   └── artdeco_solar_spectrum_transmittance.csv
+│
+└── plots/
+    ├── artdeco_solar_spectrum_transmission.png
+    └── artdeco_three_panel_decomposition.png
+```
+
+Additional outputs from the individual gas, PWV, k-distribution, and polarization studies are generated by their respective notebook modules.
+
+---
+
+## 🎯 Research Scope
+
+This project brings together atmospheric physics, computational radiative transfer, and quantum communication to investigate the physical characteristics of free-space optical channels.
+
+Its primary research directions include:
+
+- Atmospheric transmission and optical channel attenuation.
+- Molecular and aerosol-induced extinction.
+- Spectral sensitivity of atmospheric gases.
+- Water-vapor-dependent channel behavior.
+- Atmospheric effects on QKD and telecom wavelengths.
+- Polarization-dependent radiative transfer.
+
+The framework provides a computational foundation for studying atmospheric optical channels and their relevance to free-space quantum communication.
+
+---
+
+<p align="center">
+  <strong>ARTDECO v1.2.0</strong>
+  <br>
+  Atmospheric Radiative Transfer · Quantum Key Distribution · Free-Space Optical Communication
+  <br><br>
+  <i>Bridging atmospheric physics and quantum communication through computational modeling.</i>
+</p>
