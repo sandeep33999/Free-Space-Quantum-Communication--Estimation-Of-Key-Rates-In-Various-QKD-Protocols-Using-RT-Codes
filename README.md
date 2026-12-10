@@ -14,6 +14,22 @@
 
 ---
 
+# 🌌 ARTDECO — Atmospheric Radiative Transfer & QKD Channel Analysis
+
+<p align="center">
+  <strong>A Standalone Atmospheric Radiative Transfer Framework for Free-Space Optical Communication, Quantum Key Distribution & Telecom Applications</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ARTDECO-v1.2.0-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/libRadtran-2.0.6-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Quantum-Communication-8A2BE2?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/QKD-Multiple%20Protocols-00897B?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Atmospheric%20Effects-on%20QKD%20Channels-4C8BF5?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Research-Project-success?style=for-the-badge" />
+</p>
+
 ## 📖 Overview
 
 This repository provides a portable, standalone integration of **ARTDECO v1.2.0** with a comprehensive Jupyter Notebook (`ARTDECO_ALL_RESULTS.ipynb`) for atmospheric radiative transfer simulation and optical channel characterization.
