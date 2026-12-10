@@ -6,22 +6,6 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/ARTDECO-v1.2.0-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Fortran-gfortran-734F96?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Domain-Quantum%20Communication-8A2BE2?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-Research%20Project-success?style=for-the-badge" />
-</p>
-
----
-
-# 🌌 ARTDECO — Atmospheric Radiative Transfer & QKD Channel Analysis
-
-<p align="center">
-  <strong>A Standalone Atmospheric Radiative Transfer Framework for Free-Space Optical Communication, Quantum Key Distribution & Telecom Applications</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/ARTDECO-v1.2.0-blue?style=for-the-badge" />
   <img src="https://img.shields.io/badge/libRadtran-2.0.6-orange?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Quantum-Communication-8A2BE2?style=for-the-badge" />
