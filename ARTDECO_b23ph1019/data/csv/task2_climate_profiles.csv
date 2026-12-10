@@ -1,0 +1,26 @@
+wavelength_nm,profile_code,profile_label,pwv_g_cm2,transmittance_pct
+785.0,afgl_subwin,Subarctic Winter,0.35,97.44907226612987
+785.0,afgl_midwin,Midlatitude Winter,0.85,97.37619655191331
+785.0,afgl_us62,US Standard 1976,1.4,97.3221759071819
+785.0,afgl_midsum,Midlatitude Summer,2.9,97.09047490943178
+785.0,afgl_tropic,Tropical,4.1,96.93003459456884
+808.0,afgl_subwin,Subarctic Winter,0.35,97.42905751171828
+808.0,afgl_midwin,Midlatitude Winter,0.85,96.99570852593983
+808.0,afgl_us62,US Standard 1976,1.4,96.45928482843834
+808.0,afgl_midsum,Midlatitude Summer,2.9,94.98744723525712
+808.0,afgl_tropic,Tropical,4.1,93.87674806036733
+850.0,afgl_subwin,Subarctic Winter,0.35,98.06903256076363
+850.0,afgl_midwin,Midlatitude Winter,0.85,97.89695790904204
+850.0,afgl_us62,US Standard 1976,1.4,97.70889234361933
+850.0,afgl_midsum,Midlatitude Summer,2.9,97.16678211605276
+850.0,afgl_tropic,Tropical,4.1,96.76505423210597
+1310.0,afgl_subwin,Subarctic Winter,0.35,93.44133909146426
+1310.0,afgl_midwin,Midlatitude Winter,0.85,88.61807720700384
+1310.0,afgl_us62,US Standard 1976,1.4,83.70407230309688
+1310.0,afgl_midsum,Midlatitude Summer,2.9,73.74306792171693
+1310.0,afgl_tropic,Tropical,4.1,67.7453325148841
+1550.0,afgl_subwin,Subarctic Winter,0.35,99.71632683831874
+1550.0,afgl_midwin,Midlatitude Winter,0.85,99.53584425980176
+1550.0,afgl_us62,US Standard 1976,1.4,99.25958032632316
+1550.0,afgl_midsum,Midlatitude Summer,2.9,98.49100869725143
+1550.0,afgl_tropic,Tropical,4.1,97.85720339838491
